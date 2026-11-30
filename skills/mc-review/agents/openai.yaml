@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-review"
+  short_description: "Review behavior, readability, and tests"
+policy:
+  allow_implicit_invocation: false

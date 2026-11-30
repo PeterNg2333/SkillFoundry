@@ -1,0 +1,10 @@
+--- a/floor-selection.ts
++++ b/floor-selection.ts
+@@ -0,0 +1,4 @@
++function floorToDisplay(floor: number): number {
++  return floor;
++}
++
+@@ -18 +22 @@
+-      this.currentFloor = floor;
++      this.currentFloor = floorToDisplay(floor);

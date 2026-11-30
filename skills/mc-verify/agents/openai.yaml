@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-verify"
+  short_description: "Verify changes against acceptance criteria"
+policy:
+  allow_implicit_invocation: false

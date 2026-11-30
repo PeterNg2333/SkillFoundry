@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-spec"
+  short_description: "Draft a task spec from a request"
+policy:
+  allow_implicit_invocation: false

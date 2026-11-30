@@ -1,8 +1,10 @@
 # Current handoff
 
-Updated 2026-11-28.
+Updated 2026-11-30.
 
 ## Status
+
+- The six spec-to-review shortcuts are installed at `0.3.1-workflow.3`. Their local prompts were adapted from verbatim pstack drafts after the user confirmed the workflow boundaries. Each has its own manual Codex entry and versioned ZIP. Formal verification is available through `$mc-verify formal`. [Workflow and pinned upstream](workflow-upstreams.md)
 
 - Python has native analysis through the default `python` check. Syntax, single-use private helpers, cross-directory relative imports, nesting, complexity and file length run by default. Long-condition, fallback-order, object-spread-newline and similar-loops remain opt-in. `#` comments carry Interact directives and statement bypasses. The Ruff tool check is renamed `python-lint`.
 - Cross-language rules have one implementation each. [`catalog.rs`](../checker/src/catalog.rs) declares each rule's languages, shared rules use the `Syntax` roles and binding `Facts` in [`language.rs`](../checker/src/checks/language.rs), and the [parity corpus](../checker/tests/parity) has a flagged file for every declared rule and language. [Architecture](architecture.md#shared-rules-across-languages) gives the add-a-rule and add-a-language steps. JS/TS-only rules stay in the JS/TS adapter.
@@ -18,6 +20,9 @@ Updated 2026-11-28.
 - The Interact activity page has a live board for pending, in-progress, needs-attention, and cleared directives. The recorder stores structured test results in the run and updates a local snapshot while the browser stays on the same page.
 
 ## Verified evidence
+
+- The six `0.3.1-workflow.3` ZIPs came from clean snapshot `20eec02` and matched their installation receipts and payloads. Local model-request capture checked each installed prompt individually and checked ordinary turns for skill visibility. All six skill validators, eight distribution tests, and `sh scripts/build.sh` passed. The installed floor-selection example passed its Lean proof and five TypeScript traces. The scratch variant reproduced the expected stale-response mismatch, and the review sample still flagged its forwarding helper.
+- The six `0.3.1-workflow.2` ZIPs came from clean snapshot `0eb10e9` and matched their installation receipts and payloads. Codex CLI 0.172.0 listed all six in the picker. A local model-request capture showed zero workflow entries in ordinary turns and only the requested skill body in each explicit turn. The installed floor-selection example passed its Lean 4.36.0 theorem and five TypeScript traces with 18 observations. Removing the request guard in a scratch copy preserved the proof and reproduced the stale response at step three. The checker found zero issues in the example code and flagged the sample diff's forwarding helper at its definition. `sh scripts/build.sh` and all eight distribution tests passed. [Floor-selection example](../skills/mc-verify/examples/floor-selection/floor-selection.spec)
 
 - The `0.3.1-python.1` ZIP was built from clean commit `2f215ba` after `sh scripts/build.sh` passed again inside the packager. It passed a ZIP integrity check and contains the instructions, `references/python.md`, the executable and Rust notices, including tree-sitter-python 0.25.0, with no checker source or Node packages. Its SHA-256 is `6fd42996707eebbd5688fb1fb0725dc58d62fdad6de60e1026663e2fa0dc83ee`, and the installation receipt records the same hash. The installed executable is byte-identical to the build. With an empty PATH it reports `python` and `python-lint` checks and Python support for `maintainable/single-use-helper`, and it reproduced the scratch Python fixture findings. Read permission on the older `0.3.1-smells.1` ZIP again blocked the `dist/SHA256SUMS` refresh after the archive was written.
 - Python support and the shared rules passed `sh scripts/build.sh` on Windows with Rust 1.95 and MSVC. The run covered rustfmt, 46 tests, Clippy with warnings denied, and the release build. The tests include six Python CLI regressions and the 17-case parity test. All eight distribution tests passed. Removing Python from one rule's declaration and adding it to another made the parity test report the stale fixture and the missing pair.

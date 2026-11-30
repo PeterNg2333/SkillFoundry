@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-design"
+  short_description: "Refine a spec into a software design"
+policy:
+  allow_implicit_invocation: false

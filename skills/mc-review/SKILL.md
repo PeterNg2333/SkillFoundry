@@ -1,0 +1,26 @@
+---
+name: mc-review
+description: Review a scoped diff for behavior regressions, readability, ownership, and test coverage.
+---
+
+# Review a change
+
+Try to break the change within the requested scope. Report the findings and keep the review read-only.
+
+## Frame
+
+The scope is what the user names. State the intent in your own words using the spec, bug diagnosis, or user request. Read the diff and the callers whose behavior it can change. Trace data and state to their owner. Ask the user when the intent or scope is unclear.
+
+## Verify
+
+For a behavior finding, try a failing test, a repro script, or command output that shows the wrong behavior. Rerun the reproduction and compare the output with what the intent requires. Check that regression tests drive the code through its public interface with a concrete input and derive the expected value from the requirement. Mark unconfirmed behavior as a verification gap.
+
+For a readability or ownership finding, cite the relevant code and callers. Look for wrappers with one caller that only forward, or state whose owner is unclear. Show the extra work a reader must do and recommend the smallest correction that preserves useful boundaries and test seams.
+
+Merge findings that share a root cause.
+
+## Output
+
+Return the most important findings first. Give the file and line, the concrete consequence, and the smallest useful correction. Include the command and relevant output for runtime evidence. If there are no findings, say so and report any verification gaps.
+
+Adapted from pstack's [`interrogate`](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/interrogate/SKILL.md), [minimize reader load](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/principle-minimize-reader-load/SKILL.md), and [test behavior](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/principle-test-behavior-not-implementation/SKILL.md). [MIT license](LICENSE)

@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-diagnose"
+  short_description: "Reproduce a bug and draft an issue"
+policy:
+  allow_implicit_invocation: false

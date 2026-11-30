@@ -68,6 +68,8 @@ Instruction-only skills produce `<name>-<version>-any.zip`. The native build int
 
 Build the initializer shortcut ZIP with `sh scripts/package.sh mc-init` and install it alongside `maintainable-code`.
 
+The spec-to-review shortcuts package individually. [Workflow shortcuts and upstream sources](docs/workflow-upstreams.md)
+
 Get the installer scripts by cloning this repository or downloading its source ZIP. Once published, download a release asset with:
 
 ```sh

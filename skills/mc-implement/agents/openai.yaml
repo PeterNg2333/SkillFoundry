@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-implement"
+  short_description: "Implement and check a scoped change"
+policy:
+  allow_implicit_invocation: false
