@@ -15,7 +15,9 @@ docs/                    # Architecture and current handoff
 dist/                    # Generated ZIPs and SHA256SUMS; ignored by Git
 ```
 
-Edit this checkout. Installed copies under `$CODEX_HOME/skills` (default `~/.codex/skills`) are updated from versioned ZIPs. Each authored skill starts at `skills/<name>/SKILL.md`.
+Edit each skill at `skills/<name>/SKILL.md` in this checkout. Install updates from verified versioned ZIPs. The installer defaults to `$CODEX_HOME/skills` (`~/.codex/skills` when unset). Use `--dest` for another skill root.
+
+In Codex, invoke SkillFoundry explicitly with `$maintainable-code` or a `$mc-*` shortcut. The skills stay available in the picker. Their metadata and instructions enter the model context on invocation.
 
 ## Build and check
 
@@ -66,9 +68,7 @@ The ZIP includes the executable, instructions, source metadata and resolved Rust
 
 Instruction-only skills produce `<name>-<version>-any.zip`. The native build integration belongs to `maintainable-code`; another runtime needs an explicit build adapter.
 
-Build the initializer shortcut ZIP with `sh scripts/package.sh mc-init` and install it alongside `maintainable-code`.
-
-The spec-to-review shortcuts package individually. [Workflow shortcuts and upstream sources](docs/workflow-upstreams.md)
+Build each shortcut ZIP with `sh scripts/package.sh <skill-name>`. Install `maintainable-code` to supply the checker and shared references used by `mc-init`, `mc-check`, `mc-help`, `mc-add-smell`, `mc-review-smells`, and `mc-study-smells`. [Workflow shortcuts and upstream sources](docs/workflow-upstreams.md)
 
 Get the installer scripts by cloning this repository or downloading its source ZIP. Once published, download a release asset with:
 

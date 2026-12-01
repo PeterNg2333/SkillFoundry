@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-review-smells"
+  short_description: "Review code smells in a file or feature"
+policy:
+  allow_implicit_invocation: false

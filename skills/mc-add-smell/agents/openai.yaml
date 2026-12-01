@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-add-smell"
+  short_description: "Record a reusable code smell rule"
+policy:
+  allow_implicit_invocation: false

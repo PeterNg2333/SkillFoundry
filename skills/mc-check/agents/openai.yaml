@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-check"
+  short_description: "Run SkillFoundry static checks"
+policy:
+  allow_implicit_invocation: false

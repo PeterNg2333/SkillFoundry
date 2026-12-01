@@ -1,3 +1,5 @@
 interface:
   display_name: "SkillFoundry Init"
   short_description: "Set up project style, languages, and ignores"
+policy:
+  allow_implicit_invocation: false
