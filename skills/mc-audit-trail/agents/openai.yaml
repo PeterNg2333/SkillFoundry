@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-audit-trail"
+  short_description: "Log and independently audit this run's decisions"
+policy:
+  allow_implicit_invocation: false

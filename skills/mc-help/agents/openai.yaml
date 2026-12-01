@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-help"
+  short_description: "Show SkillFoundry commands and examples"
+policy:
+  allow_implicit_invocation: false

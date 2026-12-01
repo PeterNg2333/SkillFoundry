@@ -10,6 +10,36 @@ The workflow starts with `$mc-spec`. Use `$mc-design` to refine a spec, `$mc-dia
 
 Each shortcut carries its adapted prompt in its own `SKILL.md` and has the relevant license. The formal verification prompt lives in the bundled `mc-verify` reference. Source links identify the upstream text and revision used for each adaptation.
 
+The [adoption record](pstack-adoption.md) links each pinned upstream prompt to its local destination or records it as an upstream-only reference.
+
+Use `$mc-help` for checker and workflow usage and copyable commands. Send `$mc-mode <request>` to start work. The mode selects a workflow from the installed SkillFoundry shortcuts and keeps the selected skill's phase and decision gates. The individual shortcuts remain available for direct invocation.
+
+Use `$mc-plan-workflow` to draft a playbook for work that needs several stages. Review it, then send `$mc-mode Execute the playbook above.` or name the saved playbook path. Both phases ask before delegating. [Planning workflow](../skills/mc-plan-workflow/SKILL.md)
+
+Pending decisions pause the units that depend on the answer. Only already authorized, independent work continues. [Execution workflow](../skills/mc-mode/SKILL.md)
+
+Complex execution delivers a rerunnable script or check with its path, command, and result. The playbook specifies it before implementation. [Implementation principle](../skills/mc-implement/references/principles.md#build-the-tool-that-does-or-proves-the-work)
+
+Planned migration failures are allowed only inside an approved, isolated local phase. The playbook identifies the expected failures, the recovery path, and the checks that must pass at the verification gate. [Migration principle](../skills/mc-implement/references/principles.md#verify-migration-phase-boundaries)
+
+For a novel UI interaction or architecture decision with no precedent in the repository, `$mc-design` compares two or three runnable prototypes in local scratch directories. It asks before any delegation and hands back the comparison within the design phase. [Design principle](../skills/mc-design/references/principles.md#exhaust-the-design-space)
+
+When a redesign would change a class, interface, or responsibility the user already specified, `$mc-design` presents the proposed replacement and waits for approval before updating the design. [Redesign principle](../skills/mc-design/references/principles.md#redesign-from-first-principles)
+
+Use `$mc-audit-trail` for a local decision log and a cross-provider review of this run's log and transcript. The audit entry is manual and asks before committing the log. [Audit workflow](../skills/mc-audit-trail/SKILL.md)
+
+Use `$mc-recall` with explicit thread links or file paths. It gives a brief from those sources and verifies repository facts against local Git. [Recall workflow](../skills/mc-recall/SKILL.md)
+
+Use `$mc-draft-skill` with named material to draft a personal mode or focused workflow. It presents a manual-only skill and proposed paths in chat, then waits for approval before writing. [Skill drafting workflow](../skills/mc-draft-skill/SKILL.md)
+
+Use `$mc-setup` to set delegate models and a reasoning budget in the current project's `skillfoundry.workflow.json`. `$mc-arena` and `$mc-swarm` read their role settings when explicitly invoked. A model choice in the current request takes precedence. [Setup workflow](../skills/mc-setup/SKILL.md)
+
+Use `$mc-correct` to prevent a recurring mistake. It tries a versioned skill first, then enforcement in the specific repository, then a regression test, then a contextual LLM check. A direct invocation authorizes scoped lint or CI changes and one local commit per verified class. [Correction workflow](../skills/mc-correct/SKILL.md)
+
+## Large inputs
+
+The six spec-to-review prompts, `mc-mode`, `mc-blast-radius`, and `mc-explain` ask and wait for a delegation decision before reading large inputs such as many long files, bulky logs, or wide diffs. They reuse a delegation decision that already covers the scope. With one agent, they size phases and cap scope, limit the files read per phase, and retain summaries with evidence pointers. [pstack original](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/principle-guard-the-context-window/SKILL.md)
+
 ## Inspect upstream changes
 
 For a fresh checkout, run these commands from the SkillFoundry root:

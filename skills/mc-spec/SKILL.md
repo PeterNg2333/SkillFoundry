@@ -5,6 +5,8 @@ description: Draft a task spec with observable acceptance criteria from an expli
 
 # Draft a task spec
 
+Before reading a large input, ask the user whether to delegate and wait for the answer. Reuse a decision that already covers this scope. When working directly, limit files per phase and keep summaries with evidence pointers. [Guard the context window original](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/principle-guard-the-context-window/SKILL.md)
+
 Restate in your own words what you think the user's goals are and what problem they're trying to solve. Go deeper within the requested scope. Before drafting the spec, do four things.
 
 1. Say what a top professional in this field would do to address the stated problem.

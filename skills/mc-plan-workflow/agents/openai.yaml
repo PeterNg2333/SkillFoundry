@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-plan-workflow"
+  short_description: "Draft a verifiable playbook for review"
+policy:
+  allow_implicit_invocation: false

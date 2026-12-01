@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-setup"
+  short_description: "Set project-local workflow model preferences"
+policy:
+  allow_implicit_invocation: false

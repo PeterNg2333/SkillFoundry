@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-reflect"
+  short_description: "Propose skill changes from durable lessons"
+policy:
+  allow_implicit_invocation: false

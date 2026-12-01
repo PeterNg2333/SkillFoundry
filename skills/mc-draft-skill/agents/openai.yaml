@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-draft-skill"
+  short_description: "Draft a manual skill from named material"
+policy:
+  allow_implicit_invocation: false

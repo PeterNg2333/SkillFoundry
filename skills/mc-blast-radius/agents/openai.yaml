@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-blast-radius"
+  short_description: "Trace and verify the impact of a diff"
+policy:
+  allow_implicit_invocation: false

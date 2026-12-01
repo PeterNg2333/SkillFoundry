@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-ketchup"
+  short_description: "Catch up on progress and open decisions"
+policy:
+  allow_implicit_invocation: false

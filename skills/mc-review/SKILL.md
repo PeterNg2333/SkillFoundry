@@ -5,6 +5,8 @@ description: Review a scoped diff for behavior regressions, readability, ownersh
 
 # Review a change
 
+Before reading a large input, ask the user whether to delegate and wait for the answer. Reuse a decision that already covers this scope. When working directly, limit files per phase and keep summaries with evidence pointers. [Guard the context window original](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/principle-guard-the-context-window/SKILL.md)
+
 Try to break the change within the requested scope. Report the findings and keep the review read-only.
 
 ## Frame

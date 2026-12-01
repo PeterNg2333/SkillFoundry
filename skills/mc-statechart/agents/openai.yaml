@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-statechart"
+  short_description: "Render and inspect a TLA+ or Lean model"
+policy:
+  allow_implicit_invocation: false

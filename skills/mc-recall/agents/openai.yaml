@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-recall"
+  short_description: "Recall named sources and verify with local Git"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-create-verification"
+  short_description: "Create and test a project verification skill"
+policy:
+  allow_implicit_invocation: false

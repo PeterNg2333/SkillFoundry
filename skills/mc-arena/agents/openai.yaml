@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-arena"
+  short_description: "Compare independent candidate approaches"
+policy:
+  allow_implicit_invocation: false

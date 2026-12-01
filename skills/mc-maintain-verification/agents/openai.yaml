@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-maintain-verification"
+  short_description: "Repair project verification and check drift"
+policy:
+  allow_implicit_invocation: false

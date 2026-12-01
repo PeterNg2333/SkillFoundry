@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-swarm"
+  short_description: "Delegate and verify independent work slices"
+policy:
+  allow_implicit_invocation: false

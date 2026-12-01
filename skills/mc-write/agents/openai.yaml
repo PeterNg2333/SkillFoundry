@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-write"
+  short_description: "Edit prose and write technical documentation"
+policy:
+  allow_implicit_invocation: false

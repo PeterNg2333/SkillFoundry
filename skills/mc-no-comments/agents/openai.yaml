@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-no-comments"
+  short_description: "Review and remove approved comments"
+policy:
+  allow_implicit_invocation: false

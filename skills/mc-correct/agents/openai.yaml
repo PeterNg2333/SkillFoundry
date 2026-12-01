@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-correct"
+  short_description: "Prevent evidence-backed recurring mistakes"
+policy:
+  allow_implicit_invocation: false

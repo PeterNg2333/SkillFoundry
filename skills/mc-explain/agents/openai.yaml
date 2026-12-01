@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-explain"
+  short_description: "Explain code flow and design rationale"
+policy:
+  allow_implicit_invocation: false

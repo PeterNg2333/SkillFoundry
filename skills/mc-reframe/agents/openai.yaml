@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-reframe"
+  short_description: "Find precise terms for a rough request"
+policy:
+  allow_implicit_invocation: false

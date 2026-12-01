@@ -5,9 +5,17 @@ description: Implement a scoped spec or bug fix and verify it through its normal
 
 # Implement the agreed change
 
+Before reading a large input, ask the user whether to delegate and wait for the answer. Reuse a decision that already covers this scope. When working directly, limit files per phase and keep summaries with evidence pointers. [Guard the context window original](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/principle-guard-the-context-window/SKILL.md)
+
 Trace the affected subsystem. Start from the spec, bug diagnosis, or request. Keep the user's specified types and responsibilities, existing callers, and project conventions. If the request is an Interact work directive, follow the project's existing directive and verification workflow.
 
+At a required decision or approval gate, ask and pause work that depends on the answer. Continue only already authorized work that is independent of it. [Never Block on the Human original](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/principle-never-block-on-the-human/SKILL.md)
+
 For a bug fix, start with the regression workflow below. Make the scoped change directly. Keep the behavior at its owner. Collapse layers that only forward. Use names that make the behavior clear at the call site.
+
+Use the [implementation principles](references/principles.md) for refactoring, sequencing a multi-step change, or dealing with an approved internal API migration. For complex work, deliver and run a rerunnable script or check, then report its path, command, and result.
+
+Allow temporary breakage only in a user-approved, isolated local migration or rewrite phase. Require the planned checks to pass at its verification gate. Use the migration guidance in the implementation principles to define the boundary and recover from a failing gate.
 
 ## Bug fixes
 
