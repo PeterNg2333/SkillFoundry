@@ -21,6 +21,8 @@ Before reading a large input, ask the user whether to delegate and wait for the 
 | Explicitly create or update verification files | `mc-create-verification` or `mc-maintain-verification` |
 | Review a diff or trace its downstream impact | `mc-review` or `mc-blast-radius` |
 | Explain code flow, history, or both | `mc-explain` with the requested mode |
+| Clean up, verify, and commit locally to end a session | `mc-wrapup` |
+| Push, monitor deployment, and run live post-deploy E2E | `mc-ship` |
 
 Read the selected SkillFoundry `SKILL.md` from the current repository's skill sources or its local Codex installation. Follow its instructions and any applicable bundled reference. When the user requests a multi-phase result, perform the authorized phases in order and carry each phase's evidence to the next. If the selected skill is unavailable, tell the user which local component is needed.
 

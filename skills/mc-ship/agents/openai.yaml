@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-ship"
+  short_description: "Push, watch deploy rollout, and verify live E2E"
+policy:
+  allow_implicit_invocation: false

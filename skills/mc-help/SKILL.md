@@ -25,6 +25,8 @@ Start a task with `$mc-mode`, a goal, and a check that can pass or fail. For a q
 | Implement an agreed change | `$mc-implement` |
 | Check a result, proof, or performance claim | `$mc-verify` |
 | Review a diff | `$mc-review` |
+| Clean up, check, and commit locally to end a session | `$mc-wrapup` |
+| Push, monitor deployment, and run live post-deploy E2E | `$mc-ship` |
 
 For exact syntax or other workflow shortcuts, read the relevant `SKILL.md` in the local SkillFoundry installation or source tree as documentation. Those files own the details.
 

@@ -1,17 +1,18 @@
 # Current handoff
 
-Updated 2026-12-01.
+Updated 2026-12-03.
 
 ## Resume here
 
-- Pstack adoption is on `origin/main` at `8ffd2f8`. The checker shortcut source and this closeout are committed on local `main`. Use the [workflow guide](workflow-upstreams.md) for invocation and the [adoption record](pstack-adoption.md) for upstream mappings.
-- The Windows Codex picker exposes 31 enabled `mc-*` shortcuts. All 31 and `maintainable-code` use explicit invocation. `maintainable-code`, `mc-init`, and `mc-study-smells` are installed under `~/.codex/skills`. The remaining shortcuts are under `~/.agents/skills`.
+- Pstack adoption is on `origin/main` at `8ffd2f8`. The checker shortcut source, `mc-wrapup`/`mc-ship` closeout shortcuts, and this handoff are committed on local `main`. Use the [workflow guide](workflow-upstreams.md) for invocation and the [adoption record](pstack-adoption.md) for upstream mappings.
+- The Windows Codex picker exposes 33 enabled `mc-*` shortcuts. All 33 and `maintainable-code` use explicit invocation. `maintainable-code`, `mc-init`, and `mc-study-smells` are installed under `~/.codex/skills`. The remaining shortcuts are under `~/.agents/skills`. `mc-wrapup` and `mc-ship` are also installed under `~/.gemini/config/skills` (linked into T3 Code Antigravity).
 - Local preview ZIPs are under `dist/` and the pinned pstack checkout is under `.tmp/upstreams/cursor-plugins`. The installation receipts identify each ZIP and its checksum. To publish a release, package from a clean commit and check the installed payload and picker before promotion. See the [packaging instructions](../README.md#package-and-install).
 - The retired Windows build worktree registrations were pruned. Their two preview source revisions remain available locally under `refs/skillfoundry/package-snapshots/`.
 
 ## Status
 
 - The adoption record covers all 59 pinned pstack prompts. It links 58 to local destinations and retains `make-bot-ui` as an upstream-only reference. [Workflow and pinned upstream](workflow-upstreams.md) · [Adoption record](pstack-adoption.md)
+- `mc-wrapup`, `mc-ship`, `mc-mode`, and `mc-help` use `0.3.1-workflow.15`. `mc-wrapup` handles local-only session closeout (safe stop, guarded cleanup with verification, fresh checks/leak scan, conditional handoff update, atomic local commit). `mc-ship` chains the local gate into pre-push live baseline capture, push/PR/merge, CI/rollout monitoring, live post-deploy E2E verification, and trap-aware post-deploy documentation without forcing `handoff.md` creation or CI re-trigger loops.
 - `mc-draft-skill` uses `0.3.1-workflow.14`. It drafts a manually invoked skill in chat from explicitly named input and waits for approval before writing.
 - `mc-recall` uses `0.3.1-workflow.13`. It reads explicitly named threads or files, then checks repository facts with local Git.
 - `mc-plan-workflow`, `mc-mode`, and `mc-implement` use `0.3.1-workflow.12`. Temporary migration failures are confined to approved, isolated local phases. Required checks must pass at the verification gate. Pending decisions pause dependent work while already authorized independent units can continue. The planning shortcut hands back a playbook for explicit execution through `mc-mode`. Both phases ask before delegation. Complex execution delivers a rerunnable script or check.
@@ -36,6 +37,7 @@ Updated 2026-12-01.
 
 ## Verified evidence
 
+- The four `0.3.1-workflow.15` archives (`mc-wrapup`, `mc-ship`, `mc-mode`, `mc-help`) were built from clean snapshot `0af82eb` into `dist/0.3.1-workflow.15/` and matched their installed payloads and receipts in `~/.agents/skills` (all four) and `~/.gemini/config/skills` (`mc-wrapup` and `mc-ship`, exposed to T3 Code Antigravity via its junction). All eight distribution tests and `git diff --check` passed.
 - At closeout, `sh scripts/build.sh`, eight distribution tests, and `bash scripts/test-audit-log.sh` passed. The checker-related installations matched their verified ZIPs and current source instructions. Codex listed all 31 shortcuts and the core skill as enabled with explicit invocation. The installed binary returned capabilities with an empty `PATH`.
 - The `mc-draft-skill` archive for `0.3.1-workflow.14` came from clean snapshot `582b242` and matched its installed payload and receipt. The skill validator, eight distribution tests, and `sh scripts/build.sh` passed. Local Codex request capture loaded the named-input and write-approval instructions on explicit requests. The picker lists `mc-draft-skill` and ordinary requests omit it.
 - The `mc-recall` archive for `0.3.1-workflow.13` came from clean snapshot `b451768` and matched its installed payload and receipt. The skill validator, eight distribution tests, and `sh scripts/build.sh` passed. Local Codex request capture loaded the named-source and local Git rules on explicit requests with and without a named source. The picker lists `mc-recall` and ordinary requests omit it.

@@ -36,6 +36,10 @@ Use `$mc-setup` to set delegate models and a reasoning budget in the current pro
 
 Use `$mc-correct` to prevent a recurring mistake. It tries a versioned skill first, then enforcement in the specific repository, then a regression test, then a contextual LLM check. A direct invocation authorizes scoped lint or CI changes and one local commit per verified class. [Correction workflow](../skills/mc-correct/SKILL.md)
 
+Use `$mc-wrapup` to end a session locally without pushing. It stops temporary session servers, performs safety-gated cleanup with post-removal verification, runs fresh checks and a local-file/secret leak scan, updates an existing handoff only when needed, and creates a local commit. [Session wrap-up workflow](../skills/mc-wrapup/SKILL.md)
+
+Use `$mc-ship` to push, deploy, and verify live behavior. It enforces `$mc-wrapup`'s local gate first, captures a live baseline before pushing, tracks CI and rollout readiness, runs post-deploy live E2E checks, and avoids CI re-trigger or unwanted handoff traps. [Ship workflow](../skills/mc-ship/SKILL.md)
+
 ## Large inputs
 
 The six spec-to-review prompts, `mc-mode`, `mc-blast-radius`, and `mc-explain` ask and wait for a delegation decision before reading large inputs such as many long files, bulky logs, or wide diffs. They reuse a delegation decision that already covers the scope. With one agent, they size phases and cap scope, limit the files read per phase, and retain summaries with evidence pointers. [pstack original](https://github.com/cursor/plugins/blob/837719080ab799afe01f1ed142f0feb64a6302bf/pstack/skills/principle-guard-the-context-window/SKILL.md)

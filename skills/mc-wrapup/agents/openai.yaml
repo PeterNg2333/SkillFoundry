@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-wrapup"
+  short_description: "Clean up, verify, record handoff, and commit locally"
+policy:
+  allow_implicit_invocation: false
