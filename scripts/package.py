@@ -9,6 +9,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -128,11 +129,21 @@ def package_skill(name, version, shell):
         archive = destination / f"{name}-{version}-{platform}.zip"
         candidate = staging / archive.name
         archive_payload(payload, candidate)
+        checksum = f"{hashlib.sha256(candidate.read_bytes()).hexdigest()}  {archive.name}\n"
+        checksum_file = staging / f"{archive.name}.sha256"
+        checksum_file.write_text(checksum, encoding="utf-8")
         os.replace(candidate, archive)
-    checksums = []
-    for file in sorted(destination.glob("*.zip")):
-        checksums.append(f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}\n")
-    (destination / "SHA256SUMS").write_text("".join(checksums), encoding="utf-8")
+        os.replace(checksum_file, destination / checksum_file.name)
+        try:
+            checksums = []
+            for file in sorted(destination.glob("*.zip")):
+                checksums.append(f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}\n")
+            index = staging / "SHA256SUMS"
+            index.write_text("".join(checksums), encoding="utf-8")
+            os.replace(index, destination / index.name)
+        except OSError as error:
+            print(f"Warning: packaged {archive.name} with its .sha256 file, but could not "
+                  f"refresh SHA256SUMS; the previous index is unchanged: {error}", file=sys.stderr)
     print(archive)
     return archive
 

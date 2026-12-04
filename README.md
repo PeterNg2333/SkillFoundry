@@ -68,6 +68,16 @@ sh scripts/install.sh dist/maintainable-code-0.3.0-windows-amd64.zip --replace
 
 The ZIP includes the executable, instructions, source metadata and resolved Rust dependency notices. It contains no Node packages or legacy checker source. `distribution.json` records version/platform/source revision; `.installation.json` records the archive hash, source and time. `dist/SHA256SUMS` contains archive hashes. Package from a clean commit to identify exact source.
 
+Each ZIP also has a `<archive>.zip.sha256` checksum file. Packaging refreshes the aggregate `dist/SHA256SUMS` atomically when all historical archives are readable. If that refresh fails, it emits a warning and retains the previous index; the current ZIP and its own checksum remain available.
+
+Run the statechart runtime regressions separately from the native checker build with a supported Node.js version (Node 22.16 to 22.x, or 23.6 and later):
+
+```sh
+node --experimental-strip-types --test scripts/test_statechart.mjs
+```
+
+These regressions exercise CLI output publication using replayed Lean facts and validate region projections without requiring Lean or Java. Use the real Lean/TLC tools separately to verify extraction and model checking.
+
 Instruction-only skills produce `<name>-<version>-any.zip`. The native build integration belongs to `maintainable-code`; another runtime needs an explicit build adapter.
 
 Build each shortcut ZIP with `sh scripts/package.sh <skill-name>`. Install `maintainable-code` to supply the checker and shared references used by `mc-init`, `mc-check`, `mc-help`, `mc-add-smell`, `mc-review-smells`, and `mc-study-smells`. [Workflow shortcuts and upstream sources](docs/workflow-upstreams.md)

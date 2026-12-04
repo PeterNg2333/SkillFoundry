@@ -12,6 +12,17 @@ import {
 type Move = { from: string[]; text: string; to: string[] };
 type Enabled = { i: number; a: Arrow };
 
+function* combinations<T>(choices: readonly (readonly T[])[]): Generator<T[]> {
+  if (choices.some((items) => items.length === 0)) return;
+  const positions = new Uint32Array(choices.length);
+  for (;;) {
+    yield choices.map((items, i) => items[positions[i]]);
+    let i = choices.length - 1;
+    while (i >= 0 && ++positions[i] === choices[i].length) positions[i--] = 0;
+    if (i < 0) return;
+  }
+}
+
 export function regionsLie(
   regions: Region[],
   { names, keys, sorted, drawnLabels, together }: Labels,
@@ -31,16 +42,13 @@ export function regionsLie(
   };
   const addMove = (moves: Map<string, Move>, m: Move) =>
     moves.set(tupleKey([m.from, m.text, m.to]), m);
-  let product: string[][] = [[]];
-  for (const r of regions) {
-    const next: string[][] = [];
-    for (const c of product)
-      for (const s of r.states) if (s.start) next.push([...c, tupleKey(s.path)]);
-    product = next;
-  }
   const realStarts = new Set<string>();
   for (const i of starts) realStarts.add(tupleKey(combo(i)));
-  for (const c of product)
+  const initialChoices = regions.map((r) =>
+    [...new Set(r.states.filter((s) => s.start).map((s) => tupleKey(s.path)))],
+  );
+  // Unique candidates find a missing combination within realStarts.size + 1 checks.
+  for (const c of combinations(initialChoices))
     if (!realStarts.has(tupleKey(c)))
       return `The regions chart starts at ${words(c)}, where the model never starts.`;
   for (const [i, r] of regions.entries())
@@ -69,27 +77,23 @@ export function regionsLie(
         if (a.from === c[i] && holds(a.condition, rest)) append(enabled, a.label, { i, a });
     }
     for (const [text, list] of enabled) {
-      let groups: Enabled[][] = [];
+      let groups: Iterable<Enabled[]>;
       if (together.has(text)) {
         const byRegion = new Map<number, Enabled[]>();
         for (const m of list) append(byRegion, m.i, m);
-        groups = [[]];
-        for (const opts of byRegion.values()) {
-          const next: Enabled[][] = [];
-          for (const g of groups) for (const m of opts) next.push([...g, m]);
-          groups = next;
-        }
-      } else for (const m of list) groups.push([m]);
+        groups = combinations([...byRegion.values()]);
+      } else groups = list.map((m) => [m]);
       for (const group of groups) {
         const to = [...c];
         for (const { i, a } of group) to[i] = a.to;
-        addMove(drawn, { from: c, text, to });
+        const move = { from: c, text, to };
+        const key = tupleKey([c, text, to]);
+        if (!real.has(key))
+          return `The regions chart lets ${words(c)} go to ${words(to)} by ${text}, which the model never does.`;
+        drawn.set(key, move);
       }
     }
   }
-  for (const [k, extra] of drawn)
-    if (!real.has(k))
-      return `The regions chart lets ${words(extra.from)} go to ${words(extra.to)} by ${extra.text}, which the model never does.`;
   for (const [k, missing] of real)
     if (!drawn.has(k))
       return `The model goes from ${words(missing.from)} to ${words(missing.to)} by ${missing.text}, which the regions chart cannot show.`;

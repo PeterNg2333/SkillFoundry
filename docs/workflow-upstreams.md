@@ -12,6 +12,8 @@ The workflow starts with `$mc-spec`. Use `$mc-design` to refine a spec, `$mc-dia
 
 Each shortcut carries its adapted prompt in its own `SKILL.md` and has the relevant license. The formal verification prompt lives in the bundled `mc-verify` reference. Source links identify the upstream text and revision used for each adaptation.
 
+The bundled `mc-statechart` runtime has two local fixes relative to the pinned source: Windows publication into an existing empty output directory, and lazy validation of region initial-state and simultaneous-move combinations. Preserve the nonempty-output guard and projection checks when refreshing upstream. `node --experimental-strip-types --test scripts/test_statechart.mjs` covers both fixes, valid projections, and failure paths.
+
 The [adoption record](pstack-adoption.md) links each pinned upstream prompt to its local destination or records it as an upstream-only reference.
 
 Use `$mc-help` for checker and workflow usage and copyable commands. Send `$mc-mode <request>` to start work. The mode selects a workflow from the installed SkillFoundry shortcuts and keeps the selected skill's phase and decision gates. The individual shortcuts remain available for direct invocation.

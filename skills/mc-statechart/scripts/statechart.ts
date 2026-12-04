@@ -114,10 +114,12 @@ try {
 
   const { out } = command;
   let entries: string[] = [];
+  let existingOutput = false;
   let dest: string;
   try {
     entries = fs.readdirSync(out);
     dest = fs.realpathSync(out);
+    existingOutput = true;
   } catch (error) {
     if (codeOf(error) !== "ENOENT")
       throw new Error(
@@ -209,6 +211,8 @@ try {
     } else if ((verdict === 0 || verdict === 1) && fs.existsSync(done)) {
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       try {
+        // Windows cannot rename over an empty directory; rmdir refuses added contents.
+        if (process.platform === "win32" && existingOutput) fs.rmdirSync(dest);
         fs.renameSync(done, dest);
       } catch (error) {
         if (codeOf(error) !== "ENOTEMPTY" && codeOf(error) !== "EEXIST") throw error;

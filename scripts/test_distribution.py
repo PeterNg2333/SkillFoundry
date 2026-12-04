@@ -1,5 +1,8 @@
 """Exercise installation boundaries, rollback and portable ZIP contents."""
 
+from contextlib import redirect_stderr
+import hashlib
+import io
 import json
 from pathlib import Path
 import stat
@@ -123,6 +126,36 @@ class DistributionTests(unittest.TestCase):
         install.install_archive(archive, self.destination)
         self.assertEqual((self.destination / "sample-skill/SKILL.md").read_text(), "Instructions")
         self.assertTrue((repository / "dist/SHA256SUMS").is_file())
+
+    def test_unreadable_history_preserves_index_and_publishes_current_checksum(self):
+        repository = self.root / "repository"
+        source = repository / "skills/sample-skill"
+        source.mkdir(parents=True)
+        (source / "SKILL.md").write_text("Instructions")
+        destination = repository / "dist"
+        destination.mkdir()
+        historical = destination / "old.zip"
+        historical.write_bytes(b"Historical archive")
+        index = destination / "SHA256SUMS"
+        index.write_text("Previous complete index\n")
+        read_bytes = Path.read_bytes
+
+        def unreadable_old_archive(file):
+            if file == historical:
+                raise PermissionError("Simulated unreadable historical ZIP")
+            return read_bytes(file)
+
+        errors = io.StringIO()
+        with patch.object(package, "REPOSITORY", repository), \
+                patch.object(Path, "read_bytes", unreadable_old_archive), redirect_stderr(errors):
+            archive = package.package_skill("sample-skill", "0.1.0", "unused")
+        self.assertEqual(index.read_text(), "Previous complete index\n")
+        self.assertIn("Simulated unreadable historical ZIP", errors.getvalue())
+        checksum = archive.with_suffix(".zip.sha256")
+        self.assertEqual(checksum.read_text(),
+                         f"{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n")
+        install.install_archive(archive, self.destination)
+        self.assertEqual((self.destination / "sample-skill/SKILL.md").read_text(), "Instructions")
 
 
 if __name__ == "__main__":
