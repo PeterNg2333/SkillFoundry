@@ -48,6 +48,8 @@ Use [`checkignore.json` as the project policy declaration](skills/maintainable-c
 
 Run `$mc-init` to set up `checkignore.json` from a project's existing conventions. Run `$mc-init questionnaire` to decide languages, style, and exclusions interactively. When both skills are installed together, `$maintainable-code /init [auto|questionnaire]` uses the same workflow. SkillFoundry's [own declaration](checkignore.json) uses the embedded and Git exclusions. Rust and shell checks run through the repository's shell entry points. Native Python checks run by default, and Ruff lint is available through `--checks python-lint`.
 
+The repository policy preserves upstream style in the bundled `skills/mc-statechart/scripts/`: function declarations, export layout, relative imports, and single-use helpers. Four scoped rule overrides allow those conventions so upstream updates remain reviewable. The scripts stay in source selection; syntax validation, other rules, and complexity/depth/length warnings remain enabled. Other directories retain the default style rules. Runtime and formal-tool verification remain separate from static checking; the checker does not establish functional correctness.
+
 For a cross-build, set `CHECKER_TARGET` to an installed Rust target triple and provide its linker/C toolchain. Tests and Clippy still run on the host:
 
 ```sh

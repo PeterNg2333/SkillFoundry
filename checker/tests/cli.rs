@@ -308,6 +308,65 @@ fn declared_style_applies_rule_specific_bypasses_with_reasons() {
 }
 
 #[test]
+fn upstream_project_policy_preserves_syntax_and_local_style_checks() {
+    let source = "import { value } from '../shared.ts';\n\
+                  function helper(input: number) { return input * 2; }\n\
+                  export function view(input: number) {\n\
+                    if (input) { if (input > 1) { if (input > 2) {\n\
+                      return helper(input) + value;\n\
+                    } } }\n\
+                    return 0;\n\
+                  }\n";
+    let upstream = "skills/mc-statechart/scripts/backends/view.ts";
+    let local = "skills/local/scripts/view.ts";
+    let broken = "skills/mc-statechart/scripts/broken.ts";
+    let legacy = "skills/mc-statechart/scripts/legacy.ts";
+    let project = Project::new(&[
+        ("checkignore.json", include_str!("../../checkignore.json")),
+        (upstream, source),
+        (local, source),
+        (broken, "const = ;"),
+        (legacy, "var legacy = 1;"),
+    ]);
+    let (code, report, stderr) = project.run(&["check", "--json"], true);
+    assert_eq!(code, 1, "{stderr}\n{report}");
+    let findings = report["diagnostics"].as_array().unwrap();
+    for rule in [
+        "func-style",
+        "no-restricted-syntax",
+        "maintainable/cross-directory-imports",
+        SINGLE_USE,
+    ] {
+        assert!(
+            !findings
+                .iter()
+                .any(|finding| finding["file"] == upstream && finding["rule"] == rule),
+            "upstream style finding {rule}: {report}"
+        );
+        assert!(
+            findings
+                .iter()
+                .any(|finding| finding["file"] == local && finding["rule"] == rule),
+            "local style rule {rule} was lost: {report}"
+        );
+    }
+    for (file, rule, severity) in [
+        (broken, "syntax", "error"),
+        (legacy, "no-var", "error"),
+        (upstream, "max-depth", "warning"),
+    ] {
+        assert!(
+            findings.iter().any(|finding| {
+                finding["file"] == file
+                    && finding["rule"] == rule
+                    && finding["severity"] == severity
+            }),
+            "required {rule} finding missing: {report}"
+        );
+    }
+}
+
+#[test]
 fn rejects_declared_bypasses_without_a_real_rule_or_reason() {
     for (rule, reason) in [("unknown-rule", "Legacy"), ("func-style", "  ")] {
         let config = format!(
