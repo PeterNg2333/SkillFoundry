@@ -17,7 +17,7 @@ dist/                    # Generated ZIPs and SHA256SUMS; ignored by Git
 
 Edit each skill at `skills/<name>/SKILL.md` in this checkout. Install updates from verified versioned ZIPs. The installer defaults to `$CODEX_HOME/skills` (`~/.codex/skills` when unset). Use `--dest` for another skill root.
 
-In Codex, invoke SkillFoundry explicitly with `$maintainable-code` or a `$mc-*` shortcut. The skills stay available in the picker. Their metadata and instructions enter the model context on invocation.
+In Codex, invoke SkillFoundry workflows explicitly with `$maintainable-code` or a `$mc-*` shortcut. The skills stay available in the picker. Their metadata and instructions enter the model context on invocation. Install `mc-catalog` to expose the available command names in ordinary conversations without loading the workflow instructions. Only this discovery entry allows implicit invocation; the listed workflows remain explicit-only. Its `description` holds the command list, and `agents/openai.yaml` intentionally omits a short description so discovery uses that list.
 
 ## Build and check
 

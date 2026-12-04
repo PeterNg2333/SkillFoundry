@@ -2,6 +2,8 @@
 
 The workflow starts with `$mc-spec`. Use `$mc-design` to refine a spec, `$mc-diagnose` for a reproducible issue description, `$mc-implement` to make the change, `$mc-verify` to check it, and `$mc-review` to review the diff. Each shortcut has its own package under `skills/`. In Codex, `agents/openai.yaml` keeps it out of ordinary model context and allows explicit selection. [Floor-selection walkthrough](../skills/mc-verify/examples/floor-selection/floor-selection.spec)
 
+`mc-catalog` is an original discovery entry, separate from the upstream workflows. Its metadata lists the 33 workflow/checker shortcuts and the core `maintainable-code` skill. It alone allows implicit invocation so agents can see the command names without loading workflow bodies. Listing a command does not authorize loading or executing it; the user must invoke it explicitly, or an explicitly invoked `$mc-mode` must select it. Keep the catalog description synchronized when adding or removing commands, within Codex's 1,024-character description limit. Do not add a shorter UI description that would replace the list in discovery.
+
 ## Source revisions
 
 | Upstream | Adopted revision | Checkout | License |
