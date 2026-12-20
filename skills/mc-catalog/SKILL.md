@@ -9,7 +9,7 @@ description: >-
   mc-help, mc-implement, mc-init, mc-ketchup, mc-maintain-verification, mc-mode,
   mc-no-comments, mc-plan-workflow, mc-recall, mc-reflect, mc-reframe, mc-review,
   mc-review-smells, mc-setup, mc-ship, mc-spec, mc-statechart, mc-study-smells,
-  mc-swarm, mc-verify, mc-wrapup, mc-write.
+  mc-swarm, mc-update, mc-verify, mc-wrapup, mc-write.
 ---
 
 # SkillFoundry discovery catalog

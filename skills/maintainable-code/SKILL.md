@@ -60,7 +60,7 @@ For TypeScript/JavaScript code or check configuration, read [typescript.md](refe
 
 ## Verify the result
 
-Use the [verification workflow](references/verification.md#run-and-report-checks) when implementing a code change. Choose applicable checks from the project's scripts or CI configuration, run them on the affected scope, and inspect the diff. For behavior changes, verify an observable outcome through the relevant entry point.
+Use the [verification workflow](references/verification.md#run-and-report-checks) when implementing a code change, and follow the [test design rules](references/verification.md#test-design-rules) when writing or updating tests. Choose applicable checks from the project's scripts or CI configuration, run them on the affected scope, and inspect the diff. For behavior changes, verify an observable outcome through the relevant entry point.
 
 Include each verification command or manual action, its scope, and its actual result in the handoff. If a relevant check could not run, name the blocker and the behavior or policy left unverified.
 

@@ -9,7 +9,7 @@ Before reading a large input, ask the user whether to delegate and wait for the 
 
 Verify every output by checking the real thing directly. Run the feature, read the actual value, inspect the diff. When a check fails, suspect the observation method before the system.
 
-Map each acceptance criterion to an observable result at the real entry point. Reuse the project's documented behavior, regression, and static checks, including the SkillFoundry checker when the project uses it. Use a deterministic comparison when it makes the result easy to rerun.
+Map each acceptance criterion to an observable result at the real entry point. Reuse the project's documented behavior, regression, and static checks, including the SkillFoundry checker when the project uses it. Use a deterministic comparison when it makes the result easy to rerun. When adding or updating tests, follow the test design rules: assert observable behavior rather than markup, CSS, or display text; avoid hardcoded copy or brittle selectors; parameterize data-only case variations (`it.each` / `describe.each` in web tests, `subTest` in Python); and derive expected values from fixtures except for immutable domain or contract rules (such as an 18-year-old age check or fixed status codes).
 
 Report the command, scope, and outcome of each check. Mark the acceptance criteria that passed, failed, or lack evidence. For a failure, give the smallest input or trace that reproduces it.
 

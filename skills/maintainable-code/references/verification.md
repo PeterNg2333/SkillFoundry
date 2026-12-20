@@ -34,13 +34,14 @@ For example, when changing bulk import, trace which layer owns duplicate detecti
 
 Put the changed behavior, key code locations, and strongest evidence first. Include a representative failure case or measurement when it affects confidence. Identify the domain decisions, tradeoffs, and remaining risks that require human judgment. Link each material claim to a test result, trace, benchmark, or relevant source.
 
-## Write tests around the contract
+## Test design rules
 
-- Start with the outcome a caller can observe, such as a return value, public state, or required side effect. Read the requirement when deriving the expected result. Keep helper calls, incidental ordering, and private state out of assertions. Assert a call count when the count is itself required, such as one submission per accepted order.
-- Keep an exact fixture for a specified result, meaningful boundary, or known regression. Group cases with the same contract in a readable table. Use [property-based testing](https://fast-check.dev/docs/introduction/what-is-property-based-testing/) when a relationship should hold over a broad input domain. For example, a sorted result must be ordered and contain each input value the same number of times. Generate empty lists, duplicates, and varying lengths. Ordering alone also accepts an implementation that always returns an empty list.
-- Keep expected results independent of the implementation under test. Use a public rule, a trusted fixture, or a simpler reference implementation. For important new tests, demonstrate that a plausible defect fails the assertion. Use the original repro, a temporary behavior-breaking change, or a focused mutation run. A behavior-preserving refactor should still pass.
+1. **Test behavior, not implementation.** Verify observable outcomes—such as which request was sent, which release or state took effect, job status, return values, or required side effects. Do not assert markup, CSS, display text, private state, or internal helper calls. Assert a call count or order only when that count or order is itself part of the contract (for example, one submission per accepted order).
+2. **Do not hardcode copy or selectors.** Changing display text or styling must not make a test fail; changing behavior must make it fail. Drive flows through stable behavioral interfaces or semantic hooks rather than brittle copy or CSS/DOM selectors.
+3. **Use parameterized tests.** When multiple cases differ only in data, write one test body driven by a case table. Use `it.each` or `describe.each` in JS/TS web tests, `subTest` in Python, or the project's table-driven equivalent.
+4. **Derive expected values from fixtures.** Compute or read expected values from the test fixture instead of repeating the same literal values in assertions. Exception: immutable domain or contract rules—such as an 18-year-old age check, fixed status codes, or specified domain constants—may be written directly because the rule itself defines the value. Keep assertions independent of the implementation under test.
 
-Static checks can catch specific weak test patterns. Assess whether an assertion captures the product contract by reading the callers and testing a representative failure.
+For important new tests, demonstrate that a plausible defect fails the assertion (via the original repro, a temporary behavior-breaking change, or a mutation check) while a behavior-preserving refactor still passes. Use [property-based testing](https://fast-check.dev/docs/introduction/what-is-property-based-testing/) when an invariant should hold across a broad input domain. Static checks can catch specific weak test patterns, but confirm the product contract by reading callers and testing a representative failure.
 
 ## Check event ordering with TLA+
 

@@ -68,11 +68,39 @@ def rust_target(checker):
     return target, f"{operating_system}-{architecture}"
 
 
-def prepare_payload(skill, payload, shell):
+def reuse_native_artifacts(archive_path, skill_name, payload):
+    with zipfile.ZipFile(archive_path) as archive:
+        if archive.testzip() is not None:
+            raise ValueError(f"Reuse archive integrity check failed: {archive_path}")
+        manifest = json.loads(archive.read(f"{skill_name}/distribution.json"))
+        platform = manifest.get("platform")
+        if manifest.get("name") != skill_name or not platform or platform == "any":
+            raise ValueError(f"Archive {archive_path} does not hold a native {skill_name} build")
+        binary_name = "maintainable-check.exe" if platform.startswith("windows-") else "maintainable-check"
+        binary_entry = f"{skill_name}/bin/{binary_name}"
+        if binary_entry not in archive.namelist():
+            raise ValueError(f"Archive {archive_path} is missing {binary_entry}")
+        (payload / "bin").mkdir()
+        (payload / "bin" / binary_name).write_bytes(archive.read(binary_entry))
+        notice_prefix = f"{skill_name}/THIRD_PARTY/rust/"
+        notices = [name for name in archive.namelist() if name.startswith(notice_prefix) and not name.endswith("/")]
+        if not notices:
+            raise ValueError(f"Archive {archive_path} is missing Rust dependency notices")
+        for entry_name in notices:
+            relative = Path(entry_name.removeprefix(f"{skill_name}/"))
+            destination = payload / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(archive.read(entry_name))
+    return platform
+
+
+def prepare_payload(skill, payload, shell, reuse_from=None):
     copy_source(skill, payload)
     platform = "any"
     checker = REPOSITORY / "checker"
     if skill.name == "maintainable-code" and (checker / "Cargo.toml").is_file():
+        if reuse_from is not None:
+            return reuse_native_artifacts(Path(reuse_from), skill.name, payload)
         target, platform = rust_target(checker)
         subprocess.run([shell, str(REPOSITORY / "scripts" / "build.sh")], cwd=REPOSITORY, check=True)
         binary_name = "maintainable-check.exe" if platform.startswith("windows-") else "maintainable-check"
@@ -105,7 +133,7 @@ def archive_payload(payload, archive):
                     raise RuntimeError(f"Runtime contains a linked directory {Path(directory) / name}")
 
 
-def package_skill(name, version, shell):
+def package_skill(name, version, shell, reuse_from=None):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
         raise ValueError("Use a skill directory name containing lowercase words and hyphens")
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?", version):
@@ -120,11 +148,13 @@ def package_skill(name, version, shell):
         if staging.parent != destination.resolve():
             raise RuntimeError("Unexpected package staging location")
         payload = staging / name
-        platform = prepare_payload(skill, payload, shell)
+        platform = prepare_payload(skill, payload, shell, reuse_from=reuse_from)
         revision, dirty = source_revision()
         manifest = {"schemaVersion": 1, "name": name, "version": version,
                     "platform": platform, "sourcePath": f"skills/{name}",
                     "sourceRevision": revision, "sourceDirty": dirty}
+        if reuse_from is not None:
+            manifest["reusedBinaryFrom"] = Path(reuse_from).name
         (payload / "distribution.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         archive = destination / f"{name}-{version}-{platform}.zip"
         candidate = staging / archive.name
@@ -153,8 +183,9 @@ def main():
     parser.add_argument("skill")
     parser.add_argument("--version", default=(REPOSITORY / "VERSION").read_text().strip())
     parser.add_argument("--shell", required=True)
+    parser.add_argument("--reuse-from", help="Reuse verified native binary and Rust notices from an existing ZIP")
     options = parser.parse_args()
-    package_skill(options.skill, options.version, options.shell)
+    package_skill(options.skill, options.version, options.shell, reuse_from=options.reuse_from)
 
 
 if __name__ == "__main__":

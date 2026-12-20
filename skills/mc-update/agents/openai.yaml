@@ -1,0 +1,5 @@
+interface:
+  display_name: "mc-update"
+  short_description: "Check installed skills against GitHub for updates"
+policy:
+  allow_implicit_invocation: false

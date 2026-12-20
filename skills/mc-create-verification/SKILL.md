@@ -12,6 +12,7 @@ Write the generator's output for the agent who will read it cold, mid-task, and 
 - Identify the surface users touch, the documented way to start it, and its data and isolation requirements.
 - Find an existing way to drive that surface programmatically. Prefer the project's browser, CLI, API, or integration harness when it covers the intended behavior.
 - Decide which observations prove the feature worked. Capture the relevant output, exit codes, screenshots, logs, or state.
+- Follow the test design rules in the generated harness: assert observable behavior (sent requests, active release/state, job status, outputs) rather than markup, CSS, hardcoded display text, or brittle selectors; parameterize data-only cases (`it.each` / `describe.each` in web tests, `subTest` in Python); and derive expected values from fixtures except for immutable domain or contract rules (such as an 18-year-old age check or fixed status codes).
 - Run the existing path before generating the instructions. Report a startup or evidence blocker precisely.
 
 ## Create and exercise the files

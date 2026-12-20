@@ -157,6 +157,37 @@ class DistributionTests(unittest.TestCase):
         install.install_archive(archive, self.destination)
         self.assertEqual((self.destination / "sample-skill/SKILL.md").read_text(), "Instructions")
 
+    def test_reuse_from_packages_fresh_docs_with_verified_native_artifacts(self):
+        repository = self.root / "repository"
+        source = repository / "skills/maintainable-code"
+        source.mkdir(parents=True)
+        (source / "SKILL.md").write_text("Updated instructions\n")
+        (repository / "checker").mkdir()
+        (repository / "checker/Cargo.toml").write_text("[package]\nname = 'checker'\n")
+        host_platform = install.host_platform()
+        binary_name = "maintainable-check.exe" if host_platform.startswith("windows-") else "maintainable-check"
+        previous = self.root / f"maintainable-code-0.3.0-{host_platform}.zip"
+        previous_meta = {"schemaVersion": 1, "name": "maintainable-code", "version": "0.3.0",
+                         "platform": host_platform}
+        binary_bytes = b"verified-binary"
+        notices_text = '[{"name": "serde"}]\n'
+        with zipfile.ZipFile(previous, "w") as output:
+            output.writestr("maintainable-code/distribution.json", json.dumps(previous_meta))
+            output.writestr("maintainable-code/SKILL.md", "Old instructions\n")
+            output.writestr(f"maintainable-code/bin/{binary_name}", binary_bytes)
+            output.writestr("maintainable-code/THIRD_PARTY/rust/dependencies.json", notices_text)
+
+        with patch.object(package, "REPOSITORY", repository):
+            archive = package.package_skill("maintainable-code", "0.3.1-test.1", "unused", reuse_from=previous)
+        self.assertEqual(archive.name, f"maintainable-code-0.3.1-test.1-{host_platform}.zip")
+        install.install_archive(archive, self.destination)
+        installed = self.destination / "maintainable-code"
+        self.assertEqual((installed / "SKILL.md").read_text(), "Updated instructions\n")
+        self.assertEqual((installed / "bin" / binary_name).read_bytes(), binary_bytes)
+        self.assertEqual((installed / "THIRD_PARTY/rust/dependencies.json").read_text(), notices_text)
+        manifest = json.loads((installed / "distribution.json").read_text())
+        self.assertEqual(manifest["reusedBinaryFrom"], previous.name)
+
 
 if __name__ == "__main__":
     unittest.main()

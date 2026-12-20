@@ -102,7 +102,7 @@ Make ownership, names, decisions and public behavior easy to follow. Report a fi
 - **FP or OOP.** Identify which rules and state change together. Use an object when it gives domain behavior, invariants, or lifecycle a clear owner. Use a pure function when the work is a transformation or calculation over explicit inputs. Explain how the choice affects an existing caller or a likely change.
 - **Repeated setup.** Trace the callers and the cost of setup. For frequent or expensive construction, check whether callers can reuse the whole configuration or its stable parts. Verify when inputs change, who releases obsolete resources, and whether caching adds meaningful memory or invalidation costs. A route search can reuse a graph until the map changes. Keep local construction when reuse offers little benefit or the inputs change each time.
 - **Overlapping requests.** Check whether requests can overlap and share results, errors, or loading state. Follow success, failure, cancellation, and late completion. Raise a finding when an older request can overwrite the current result or clear its loading state. Keep simple state when callers serialize requests or cancellation reliably prevents stale updates.
-- **Tests.** Check observable behavior and meaningful failure paths. Flag assertions tied to an internal helper, call count, or exact call order when an equivalent implementation would fail them. Keep interaction assertions when count or order is part of the contract, such as one payment submission per order.
+- **Tests.** Follow the [test design rules](verification.md#test-design-rules). Check observable behavior and meaningful failure paths. Flag assertions tied to markup, CSS, display text, hardcoded copy or brittle selectors, internal helpers, or non-contract call counts/order. Flag duplicated per-case tests that should be parameterized (`it.each`/`describe.each` in web tests, `subTest` in Python) and assertions that repeat fixture literals instead of deriving expected values from the fixture (except immutable domain rules such as an 18-year-old age check). Keep interaction assertions when count or order is part of the contract, such as one payment submission per order.
 
 ## Worked example
 
@@ -189,12 +189,36 @@ const orders = [
   { id: 'b', lines: [] },
 ]
 
-expect(readOrderSummary({ orders, orderId: 'a' })).toEqual({
-  status: 200, summary: { orderId: 'a', totalCents: 1200 },
+const cases = [
+  {
+    name: 'sums line totals for a matching order',
+    input: { orders, orderId: orders[0].id },
+    expected: {
+      status: 200,
+      summary: {
+        orderId: orders[0].id,
+        totalCents: orders[0].lines[0].quantity * orders[0].lines[0].unitPriceCents,
+      },
+    },
+  },
+  {
+    name: 'returns zero for an order with no lines',
+    input: { orders, orderId: orders[1].id },
+    expected: { status: 200, summary: { orderId: orders[1].id, totalCents: 0 } },
+  },
+  {
+    name: 'returns null summary when the order is absent',
+    input: { orders, orderId: 'missing' },
+    expected: { status: 200, summary: null },
+  },
+  {
+    name: 'rejects malformed input at the boundary',
+    input: { orders: 'invalid', orderId: orders[0].id },
+    expected: { status: 400 },
+  },
+]
+
+it.each(cases)('$name', ({ input, expected }) => {
+  expect(readOrderSummary(input)).toEqual(expected)
 })
-expect(readOrderSummary({ orders, orderId: 'b' })).toEqual({
-  status: 200, summary: { orderId: 'b', totalCents: 0 },
-})
-expect(readOrderSummary({ orders, orderId: 'missing' })).toEqual({ status: 200, summary: null })
-expect(readOrderSummary({ orders: 'invalid', orderId: 'a' })).toEqual({ status: 400 })
 ```

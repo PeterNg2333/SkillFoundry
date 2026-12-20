@@ -15,7 +15,7 @@ The scope is what the user names. State the intent in your own words using the s
 
 ## Verify
 
-For a behavior finding, try a failing test, a repro script, or command output that shows the wrong behavior. Rerun the reproduction and compare the output with what the intent requires. Check that regression tests drive the code through its public interface with a concrete input and derive the expected value from the requirement. Mark unconfirmed behavior as a verification gap.
+For a behavior finding, try a failing test, a repro script, or command output that shows the wrong behavior. Rerun the reproduction and compare the output with what the intent requires. Check that tests follow the test design rules: assert observable behavior rather than implementation details, markup, CSS, or display text; avoid hardcoded copy or brittle selectors so copy/style edits do not fail tests while behavior regressions do; parameterize data-only case variations (`it.each` / `describe.each` in web tests, `subTest` in Python); and derive expected values from fixtures instead of repeating literals, except for immutable domain or contract rules (such as an 18-year-old age check or fixed status codes). Mark unconfirmed behavior as a verification gap.
 
 For a readability or ownership finding, cite the relevant code and callers. Look for wrappers with one caller that only forward, or state whose owner is unclear. Show the extra work a reader must do and recommend the smallest correction that preserves useful boundaries and test seams.
 

@@ -27,6 +27,15 @@ When fixing a bug with a clear, cheap test path, make the broken behavior execut
 4. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
 5. **Rerun the regression test.** Confirm the test now passes.
 
+## Test design rules
+
+When writing or updating tests:
+
+1. **Test behavior, not implementation.** Verify observable outcomes—such as which request was sent, which release or state took effect, job status, return values, or required side effects. Do not assert markup, CSS, or display text.
+2. **Do not hardcode copy or selectors.** Changing display text or styling must not make a test fail; changing behavior must make it fail.
+3. **Use parameterized tests.** When multiple cases differ only in data, write one test body driven by a case table (`it.each` / `describe.each` in web tests, `subTest` in Python, or the project's table-driven equivalent).
+4. **Derive expected values from fixtures.** Do not repeat fixture values in assertions, except for immutable domain or contract rules (such as an 18-year-old age check or fixed status codes).
+
 ## Verify and report
 
 Verify on the matching surface. Rerun the original reproduction or acceptance examples and the relevant project checks. Report what changed, the commands and results, and unresolved acceptance criteria. For a bug fix with unavailable failing-before evidence, state why and describe the closest regression check used.
