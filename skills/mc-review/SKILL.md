@@ -17,7 +17,12 @@ The scope is what the user names. State the intent in your own words using the s
 
 For a behavior finding, try a failing test, a repro script, or command output that shows the wrong behavior. Rerun the reproduction and compare the output with what the intent requires. Check that tests follow the test design rules: assert observable behavior rather than implementation details, markup, CSS, or display text; avoid hardcoded copy or brittle selectors so copy/style edits do not fail tests while behavior regressions do; parameterize data-only case variations (`it.each` / `describe.each` in web tests, `subTest` in Python); and derive expected values from fixtures instead of repeating literals, except for immutable domain or contract rules (such as an 18-year-old age check or fixed status codes). Mark unconfirmed behavior as a verification gap.
 
-For a readability or ownership finding, cite the relevant code and callers. Look for wrappers with one caller that only forward, or state whose owner is unclear. Show the extra work a reader must do and recommend the smallest correction that preserves useful boundaries and test seams.
+For a readability or ownership finding, cite the relevant code and callers, show the extra work a reader must do, and recommend the smallest correction that preserves useful boundaries and test seams. Look for:
+
+- **Unnecessary wrapping:** extra single-use helpers or forwarding wrappers that break top-to-bottom linear reading without an explicit repeated-call need or a distinct ownership, lifecycle, or cleanup seam.
+- **Speculative defensive code:** guards, redundant post-validation checks, or broad fallback catches for hypothetical exceptions or already-validated states (preserve boundary validation, correctness invariants, and known recoverable failure handling).
+- **High reading cost traded for fewer lines:** unnecessary nested loops, complex or speculative abstractions, or overly compressed expressions (such as nested ternaries or dense chained one-liners).
+- **Unclear state ownership:** responsibilities or mutations split across modules without a clear owner.
 
 Merge findings that share a root cause.
 

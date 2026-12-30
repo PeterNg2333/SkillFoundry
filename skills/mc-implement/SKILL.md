@@ -17,6 +17,14 @@ Use the [implementation principles](references/principles.md) for refactoring, s
 
 Allow temporary breakage only in a user-approved, isolated local migration or rewrite phase. Require the planned checks to pass at its verification gate. Use the migration guidance in the implementation principles to define the boundary and recover from a failing gate.
 
+## Code clarity rules
+
+When writing or editing production code:
+
+1. **Minimize wrapping.** Do not extract a helper function or wrapper unless there is an explicit need for repeated calls or a distinct ownership, lifecycle, or cleanup seam (such as retry cleanup). Prefer direct, linear code that reads top to bottom, line by line.
+2. **Keep only necessary checks.** Retain checks that affect correctness—validating untrusted inputs once at the system boundary, enforcing real invariants, and handling known recoverable failures. Do not write speculative defensive guards, redundant post-validation checks, or broad fallback catches for hypothetical exceptions or already-validated states.
+3. **Prioritize human reading cost over line count.** Choose clear, explicit steps over compact cleverness. Avoid unnecessary nested loops, complex or speculative abstractions, and overly compressed expressions (such as nested ternaries or dense chained one-liners).
+
 ## Bug fixes
 
 When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.

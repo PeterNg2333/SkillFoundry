@@ -52,9 +52,11 @@ Aim for one or two main modules per phase. Count cohesive responsibilities with 
 
 ## Keep implementation local
 
-Keep related types, transformations, state and error handling together. Split at an actual ownership, lifecycle or reuse seam. Give public operations precise names and keep their surface small. Use functions for transformations and concrete classes where state, lifecycle or the framework makes them clearer.
+Keep related types, transformations, state and error handling together. Split at an actual ownership, lifecycle or reuse seam. Give public operations precise names and keep their surface small. Use functions for transformations and concrete classes where state, lifecycle or the framework makes them clearer. Introduce dependencies and folders with the slice that uses them, and keep comments focused on reasons or constraints.
 
-For each new helper, wrapper or shared abstraction, identify the responsibility it hides and its current callers. Introduce dependencies and folders with the slice that uses them. Keep a short linear flow together and comments focused on reasons or constraints.
+- **Prefer linear flow over extra wrappers.** Do not extract helper functions or wrappers unless there is an explicit repeated-call need, or a distinct ownership, lifecycle, or cleanup seam (for each extracted helper or shared abstraction, name the responsibility it owns and its callers). Keep straightforward logic inline so a reader can follow it top to bottom, line by line.
+- **Keep only necessary checks.** Retain checks that affect correctness—validating untrusted inputs once at the system boundary, enforcing real invariants, and handling known recoverable failures. Do not add speculative defensive guards, redundant post-validation checks, or broad fallback catches for hypothetical exceptions or already-validated states.
+- **Prioritize human reading cost over line count.** Prefer clear, explicit steps over shorter clever code. Avoid unnecessary nested loops, complex or speculative abstractions, and overly compressed expressions (such as nested ternaries or dense chained one-liners).
 
 For TypeScript/JavaScript code or check configuration, read [typescript.md](references/typescript.md) for import aliases, const-arrow/export organization and type locality. For native checker changes, read [rust.md](references/rust.md) for file ownership and Rust conventions. For Go project code, read [go.md](references/go.md). For Python project code, read [python.md](references/python.md). Other languages use repository conventions.
 

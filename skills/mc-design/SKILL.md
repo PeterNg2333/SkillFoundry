@@ -11,7 +11,7 @@ Ask and wait before delegating design or prototype work, including Arena, unless
 
 Before writing code, trace every system the change touches. Read the affected entry points and callers. Start from the spec or request and preserve the user's named classes, interfaces, and responsibilities.
 
-Sketch types, signatures, and module boundaries. Compare two shapes when the choice would change ownership, callers, or behavior. Use the repository evidence to recommend the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Consider redesigning an open boundary when workarounds repeat around it. Leave unresolved product or preference choices to the user.
+Sketch types, signatures, and module boundaries. Compare two shapes when the choice would change ownership, callers, or behavior. Use the repository evidence to recommend the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Prefer direct, linear control flow over speculative abstractions or single-use wrapper layers unless they represent a real ownership, lifecycle, or reuse seam, and keep validation at untrusted boundaries rather than designing defensive checks for hypothetical internal states. Consider redesigning an open boundary when workarounds repeat around it. Leave unresolved product or preference choices to the user.
 
 When integrating a new requirement, ask what the design would look like if it had been a foundational assumption. If the recommendation would change a class, interface, or responsibility the user specified, present it as a proposal and wait for approval before changing the agreed design or spec. Follow the redesign guidance in the design principles.
 
