@@ -19,11 +19,11 @@ Allow temporary breakage only in a user-approved, isolated local migration or re
 
 ## Code clarity rules
 
-When writing or editing production code:
+When writing or editing code:
 
-1. **Minimize wrapping.** Do not extract a helper function or wrapper unless there is an explicit need for repeated calls or a distinct ownership, lifecycle, or cleanup seam (such as retry cleanup). Prefer direct, linear code that reads top to bottom, line by line.
-2. **Keep only necessary checks.** Retain checks that affect correctness—validating untrusted inputs once at the system boundary, enforcing real invariants, and handling known recoverable failures. Do not write speculative defensive guards, redundant post-validation checks, or broad fallback catches for hypothetical exceptions or already-validated states.
-3. **Prioritize human reading cost over line count.** Choose clear, explicit steps over compact cleverness. Avoid unnecessary nested loops, complex or speculative abstractions, and overly compressed expressions (such as nested ternaries or dense chained one-liners).
+1. **Avoid unnecessary wrappers; encapsulate when justified.** Prefer direct, linear code that reads top to bottom instead of extracting single-use helpers that only add indirection. Still encapsulate into functions, modules, or types when justified—for repeated reuse, or in larger or critical systems where an explicit boundary isolates domain invariants, state or lifecycle ownership, external contracts, or independent testing and change.
+2. **Validate at boundaries; drop speculative defense.** Keep checks that affect correctness—validate untrusted inputs once at system boundaries, enforce real invariants, and handle known recoverable failures—then trust validated internal types. Do not add defensive guards, redundant post-validation checks, or broad fallback catches for hypothetical exceptions.
+3. **Optimize for human reading cost over line count.** Minimize the layers and hidden state a reader must track, preferring explicit, straightforward steps over terse cleverness. Avoid unnecessary nested loops, speculative abstractions, and overly compressed expressions that hide intent just to save lines.
 
 ## Bug fixes
 

@@ -19,9 +19,9 @@ For a behavior finding, try a failing test, a repro script, or command output th
 
 For a readability or ownership finding, cite the relevant code and callers, show the extra work a reader must do, and recommend the smallest correction that preserves useful boundaries and test seams. Look for:
 
-- **Unnecessary wrapping:** extra single-use helpers or forwarding wrappers that break top-to-bottom linear reading without an explicit repeated-call need or a distinct ownership, lifecycle, or cleanup seam.
-- **Speculative defensive code:** guards, redundant post-validation checks, or broad fallback catches for hypothetical exceptions or already-validated states (preserve boundary validation, correctness invariants, and known recoverable failure handling).
-- **High reading cost traded for fewer lines:** unnecessary nested loops, complex or speculative abstractions, or overly compressed expressions (such as nested ternaries or dense chained one-liners).
+- **Unnecessary wrappers vs. justified boundaries:** single-use helpers or forwarding wrappers that break top-to-bottom linear reading without repeated reuse or a justified boundary (preserve encapsulation that isolates domain invariants, state or lifecycle ownership, external contracts, or independent test/change seams in larger or critical systems).
+- **Speculative defensive code:** guards, redundant post-validation checks, or broad fallback catches for hypothetical exceptions or already-validated internal types (preserve untrusted-boundary validation, real invariants, and known recoverable failure handling).
+- **High reading cost traded for fewer lines:** extra indirection layers, hidden mutable state, unnecessary nested loops, speculative abstractions, or overly compressed expressions that obscure intent just to save lines.
 - **Unclear state ownership:** responsibilities or mutations split across modules without a clear owner.
 
 Merge findings that share a root cause.
